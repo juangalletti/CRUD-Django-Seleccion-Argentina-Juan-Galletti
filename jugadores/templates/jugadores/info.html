@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Info del Jugador</title>
+
+    {% load static %}
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body
+class="min-h-screen flex flex-col items-center font-sans bg-cover bg-center bg-fixed"
+style="
+background:
+linear-gradient(
+rgba(255,255,255,0.705),
+rgba(255,255,255,0.315)
+),
+url('{% static "jugadores/img/seleccion.jpg" %}');
+      ">
+
+    <!-- Barra superior -->
+    <div class="w-full bg-[#75c9ff] px-8 py-4 flex justify-between items-center border-b-4 border-[#d4af37]">
+
+        <div>
+            <a
+                href="{% url 'index' %}"
+                class="bg-[#3399ff] text-white px-3 py-2 rounded-lg hover:bg-[#0073e6] transition"
+            >
+                🏠 Menú Principal
+            </a>
+        </div>
+
+        <div class="flex items-center gap-3">
+
+            {% if user.is_authenticated %}
+
+                <span class="font-bold text-[#003366]">
+                    Bienvenido, {{ user.username }}
+                </span>
+
+                <a
+                    href="{% url 'logout' %}"
+                    class="bg-[#3399ff] text-white px-3 py-2 rounded-lg hover:bg-[#0073e6] transition"
+                >
+                    Cerrar sesión
+                </a>
+
+            {% else %}
+
+                <a
+                    href="{% url 'login' %}"
+                    class="bg-[#3399ff] text-white px-3 py-2 rounded-lg hover:bg-[#0073e6] transition"
+                >
+                    Iniciar sesión
+                </a>
+
+                <a
+                    href="{% url 'registro' %}"
+                    class="bg-[#3399ff] text-white px-3 py-2 rounded-lg hover:bg-[#0073e6] transition"
+                >
+                    Registrarse
+                </a>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- Título -->
+    <h1 class="text-[#003366] uppercase text-center mt-8 text-4xl font-bold drop-shadow-md">
+        {{ jugador.nombre }} {{ jugador.apellido }}
+    </h1>
+
+    <!-- Datos -->
+    <div class="mt-4 mb-6 text-lg">
+        <strong>Creado por:</strong>
+
+        {% if jugador.creador %}
+            {{ jugador.creador.username }}
+        {% else %}
+            Usuario desconocido
+        {% endif %}
+    </div>
+
+    <!-- Tabla -->
+    <h2 class="text-[#003366] uppercase text-2xl font-bold mb-4">
+        Puntuaciones
+    </h2>
+
+    <table class="bg-white shadow-lg border-collapse rounded-lg overflow-hidden">
+
+        <tr>
+            <th class="bg-[#75c9ff] text-white p-3 border border-gray-300">
+                Usuario
+            </th>
+
+            <th class="bg-[#75c9ff] text-white p-3 border border-gray-300">
+                Puntuación
+            </th>
+        </tr>
+
+        {% for p in puntuaciones %}
+        <tr>
+            <td class="p-3 border border-gray-300 text-center">
+                {% if p.usuario %}
+                    {{ p.usuario.username }}
+                {% else %}
+                    Anónimo
+                {% endif %}
+            </td>
+
+            <td class="p-3 border border-gray-300 text-center">
+                {{ p.puntuacion }}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2" class="p-3 border border-gray-300 text-center">
+                Sin puntuaciones
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <!-- Botón volver -->
+    <a
+        href="{% url 'lista_jugadores' %}"
+        class="mt-6 mb-8 bg-[#3399ff] text-white px-4 py-2 rounded-lg hover:bg-[#0073e6] transition"
+    >
+        ← Volver
+    </a>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Puntuar Jugador</title>
+
+    {% load static %}
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body
+class="min-h-screen flex flex-col items-center font-sans bg-cover bg-center bg-fixed"
+style="background:linear-gradient(rgba(255,255,255,0.705),rgba(255,255,255,0.315)),url('{% static "jugadores/img/seleccion.jpg" %}');">
+
+    <!-- Barra superior -->
+    <div class="w-full bg-[#75c9ff] px-8 py-4 flex justify-between items-center border-b-4 border-[#d4af37]">
+
+        <div>
+            <a
+                href="{% url 'index' %}"
+                class="bg-[#3399ff] text-white px-3 py-2 rounded-lg hover:bg-[#0073e6] transition"
+            >
+                🏠 Menú Principal
+            </a>
+        </div>
+
+        <div class="flex items-center gap-3">
+
+            {% if user.is_authenticated %}
+
+                <span class="font-bold text-[#003366]">
+                    Bienvenido, {{ user.username }}
+                </span>
+
+                <a
+                    href="{% url 'logout' %}"
+                    class="bg-[#3399ff] text-white px-3 py-2 rounded-lg hover:bg-[#0073e6] transition"
+                >
+                    Cerrar sesión
+                </a>
+
+            {% else %}
+
+                <a
+                    href="{% url 'login' %}"
+                    class="bg-[#3399ff] text-white px-3 py-2 rounded-lg hover:bg-[#0073e6] transition"
+                >
+                    Iniciar sesión
+                </a>
+
+                <a
+                    href="{% url 'registro' %}"
+                    class="bg-[#3399ff] text-white px-3 py-2 rounded-lg hover:bg-[#0073e6] transition"
+                >
+                    Registrarse
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- Título -->
+    <h1 class="text-[#003366] uppercase text-center text-4xl font-bold mt-10 drop-shadow-md">
+        Puntuar Jugador
+    </h1>
+
+    <!-- Tarjeta -->
+    <div class="w-[350px] mt-8 bg-white/90 p-6 rounded-2xl shadow-lg border-t-[6px] border-[#75c9ff]">
+
+        <h2 class="text-2xl font-bold text-[#003366] text-center mb-6">
+            {{ jugador.nombre }} {{ jugador.apellido }}
+        </h2>
+
+        <form method="POST" class="flex flex-col gap-4">
+
+            {% csrf_token %}
+
+            <label
+                for="puntuacion"
+                class="font-semibold text-[#003366]"
+            >
+                Puntuación (1 a 10)
+            </label>
+
+            <input
+                type="number"
+                id="puntuacion"
+                name="puntuacion"
+                min="1"
+                max="10"
+                required
+                class="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#75c9ff]"
+            >
+
+            <button
+                type="submit"
+                class="bg-[#3399ff] text-white py-2 rounded-lg font-bold hover:bg-[#0073e6] transition"
+            >
+                Guardar Puntuación
+            </button>
+
+        </form>
+
+        <a
+            href="{% url 'lista_jugadores' %}"
+            class="mt-4 block text-center bg-[#3399ff] text-white py-2 rounded-lg hover:bg-[#0073e6] transition"
+        >
+            Volver a la lista
+        </a>
+
+    </div>
+
+</body>
+</html>

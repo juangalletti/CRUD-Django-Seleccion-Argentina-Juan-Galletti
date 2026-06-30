@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Jugadores</title>
+
+    {% load static %}
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen flex flex-col items-center font-sans bg-cover bg-center bg-fixed"
+      style="
+      background-image:
+      linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.3)),
+      url('{% static 'jugadores/img/seleccion.jpg' %}');
+      ">
+
+    <div class="w-full bg-sky-300 border-b-4 border-yellow-500 p-4 flex justify-between items-center">
+
+        <div>
+            <a href="{% url 'index' %}"
+               class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                🏠 Menú Principal
+            </a>
+        </div>
+
+        <div class="flex items-center gap-3">
+
+            {% if user.is_authenticated %}
+
+                <span class="font-bold text-blue-900">
+                    Bienvenido, {{ user.username }}
+                </span>
+
+                <a href="{% url 'logout' %}"
+                   class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                    Cerrar sesión
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'login' %}"
+                   class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                    Iniciar sesión
+                </a>
+
+                <a href="{% url 'registro' %}"
+                   class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                    Registrarse
+                </a>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+    <h1 class="text-4xl font-bold text-blue-900 uppercase mt-8 mb-6">
+        Selección Argentina
+    </h1>
+
+    <div class="overflow-x-auto w-11/12">
+
+        <table class="w-full bg-white shadow-lg rounded-lg overflow-hidden">
+            <tr class="bg-sky-400 text-white">
+                <th class="p-3">Nombre</th>
+                <th class="p-3">Apellido</th>
+                <th class="p-3">Edad</th>
+                <th class="p-3">Posición</th>
+                <th class="p-3">Club</th>
+                <th class="p-3">Info</th>
+
+                {% if user.is_authenticated %}
+                    <th class="p-3">Acciones</th>
+                    <th class="p-3">Puntuar</th>
+                {% endif %}
+            </tr>
+
+            {% for jugador in jugadores %}
+            <tr class="border-b text-center hover:bg-gray-100">
+
+                <td class="p-3">{{ jugador.nombre }}</td>
+                <td class="p-3">{{ jugador.apellido }}</td>
+                <td class="p-3">{{ jugador.edad }}</td>
+                <td class="p-3">{{ jugador.posicion }}</td>
+                <td class="p-3">{{ jugador.club }}</td>
+
+                <td class="p-3">
+                    <a href="{% url 'info_jugador' jugador.id %}"
+                       class="bg-green-500 text-white px-3 py-2 rounded hover:bg-green-700">
+                        Ver Info
+                    </a>
+                </td>
+
+                <td class="p-3">
+                    {% if user.is_authenticated %}
+
+                    <div class="flex justify-center gap-2">
+
+                        <a href="{% url 'editar_jugador' jugador.id %}"
+                           class="bg-yellow-500 text-white px-3 py-2 rounded hover:bg-yellow-600">
+                            Editar
+                        </a>
+
+                        <a href="{% url 'eliminar_jugador' jugador.id %}"
+                           class="bg-red-500 text-white px-3 py-2 rounded hover:bg-red-700">
+                            Eliminar
+                        </a>
+
+                    </div>
+
+                    {% endif %}
+                </td>
+
+                <td class="p-3">
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'puntuar_jugador' jugador.id %}"
+                       class="bg-purple-500 text-white px-3 py-2 rounded hover:bg-purple-700">
+                        Puntuar
+                    </a>
+                    {% endif %}
+                </td>
+
+            </tr>
+            {% endfor %}
+        </table>
+
+    </div>
+
+    {% if user.is_authenticated %}
+    <a href="/jugadores/agregar/"
+       class="mt-6 bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition">
+        Agregar Jugador
+    </a>
+    {% endif %}
+
+    <h2 class="text-3xl font-bold text-blue-900 mt-10 mb-5">
+        Últimas Puntuaciones Registradas
+    </h2>
+
+    <div class="overflow-x-auto w-8/12 mb-10">
+
+        <table class="w-full bg-white shadow-lg rounded-lg overflow-hidden">
+            <tr class="bg-sky-400 text-white">
+                <th class="p-3">Usuario</th>
+                <th class="p-3">Jugador</th>
+                <th class="p-3">Puntuación</th>
+            </tr>
+
+            {% for p in puntuaciones %}
+            <tr class="border-b text-center hover:bg-gray-100">
+                <td class="p-3">{{ p.usuario.username }}</td>
+                <td class="p-3">{{ p.jugador.nombre }} {{ p.jugador.apellido }}</td>
+                <td class="p-3">{{ p.puntuacion }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" class="p-4 text-center">
+                    No hay puntuaciones registradas.
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    </div>
+
+    <script src="{% static 'jugadores/script.js' %}"></script>
+
+</body>
+</html>

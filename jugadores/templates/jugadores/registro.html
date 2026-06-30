@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro</title>
+
+    {% load static %}
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body
+class="min-h-screen flex flex-col items-center font-sans bg-cover bg-center bg-fixed"
+style="background:linear-gradient(rgba(255,255,255,0.705),rgba(255,255,255,0.315)),url('{% static "jugadores/img/seleccion.jpg" %}');">
+
+    <!-- Barra superior -->
+    <div class="w-full bg-[#75c9ff] px-8 py-4 flex justify-between items-center border-b-4 border-[#d4af37]">
+
+        <div>
+            <a
+                href="{% url 'index' %}"
+                class="bg-[#3399ff] text-white px-3 py-2 rounded-lg hover:bg-[#0073e6] transition"
+            >
+                🏠 Menú Principal
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Título -->
+    <h1 class="text-[#003366] uppercase text-center text-4xl font-bold mt-10 drop-shadow-md">
+        Crear cuenta
+    </h1>
+
+    <!-- Formulario -->
+    <div class="w-[350px] mt-8 bg-white/90 p-6 rounded-2xl shadow-lg border-t-[6px] border-[#75c9ff]">
+
+        <form method="POST" class="flex flex-col gap-4">
+
+            {% csrf_token %}
+
+            <div>
+                <label class="block font-semibold text-[#003366] mb-1">
+                    Usuario
+                </label>
+
+                <input
+                    type="text"
+                    name="username"
+                    required
+                    class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#75c9ff]"
+                >
+            </div>
+
+            <div>
+                <label class="block font-semibold text-[#003366] mb-1">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    name="email"
+                    required
+                    class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#75c9ff]"
+                >
+            </div>
+
+            <div>
+                <label class="block font-semibold text-[#003366] mb-1">
+                    Contraseña
+                </label>
+
+                <input
+                    type="password"
+                    name="password"
+                    required
+                    class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#75c9ff]"
+                >
+            </div>
+
+            <button
+                type="submit"
+                class="bg-[#3399ff] text-white py-2 rounded-lg font-bold hover:bg-[#0073e6] transition"
+            >
+                Registrarse
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if error %}
+        <p class="mt-4 text-red-600 font-semibold">
+            {{ error }}
+        </p>
+    {% endif %}
+
+    <a
+        href="{% url 'login' %}"
+        class="mt-6 bg-[#3399ff] text-white px-4 py-2 rounded-lg hover:bg-[#0073e6] transition"
+    >
+        Ya tengo cuenta
+    </a>
+
+</body>
+</html>

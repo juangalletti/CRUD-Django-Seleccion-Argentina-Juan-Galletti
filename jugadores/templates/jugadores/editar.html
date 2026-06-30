@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Jugador</title>
+
+    {% load static %}
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen flex justify-center items-center font-sans bg-cover bg-center bg-fixed"
+      style="
+      background-image:
+      linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.3)),
+      url('{% static "jugadores/img/seleccion.jpg" %}');
+      ">
+
+    <div class="w-[450px] bg-white/60 p-8 rounded-2xl shadow-lg border-t-4 border-sky-300">
+
+        <h1 class="text-3xl font-bold text-blue-900 uppercase text-center mb-6">
+            Editar Jugador
+        </h1>
+
+        <form method="POST" class="space-y-4">
+            {% csrf_token %}
+
+            {{ formulario.as_p }}
+
+            <div class="text-center mt-4">
+                <button type="submit"
+                        class="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition">
+                    Guardar Cambios
+                </button>
+            </div>
+        </form>
+
+        <div class="text-center mt-6">
+            <a href="{% url 'lista_jugadores' %}"
+               class="bg-gray-500 text-white px-5 py-3 rounded-lg hover:bg-gray-700 transition">
+                Volver
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>
